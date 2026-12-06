@@ -1,0 +1,22 @@
+configuration {
+  modi: "drun,run,window";
+  show-icons: false;
+  matching: "fuzzy";
+  sort: true;
+  sorting-method: "fzf";
+  drun-display-format: "{name}";
+  display-drun: "Apps";
+  display-run: "Run";
+  display-window: "Windows";
+  display-dmenu: ">";
+  font: "JetBrainsMono Nerd Font Mono Bold 15";
+
+  /* Vim keys: Ctrl+j/k move. Rofi binds Ctrl+j to accept and Ctrl+k to
+     delete-to-end by default, so free them first. */
+  kb-accept-entry:  "Return,KP_Enter,Control+m";
+  kb-remove-to-eol: "";
+  kb-row-down:      "Down,Control+n,Control+j";
+  kb-row-up:        "Up,Control+p,Control+k";
+}
+
+@theme "nemo-warm"

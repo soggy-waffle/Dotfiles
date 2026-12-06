@@ -15,9 +15,25 @@ menu:
     desc: zen-browser
     cmd: zen-browser
 
-  - key: "t"
+  - key: "c"
     desc: Google Calendar
     cmd: zen-browser https://calendar.google.com
+
+  - key: "t"
+    desc: Timer
+    submenu:
+      - key: "s"
+        desc: Start / stop
+        cmd: /home/wizard/.config/waybar/time-tracker.py toggle
+      - key: "a"
+        desc: Add
+        cmd: /home/wizard/.config/waybar/time-tracker.py add
+      - key: "r"
+        desc: Rename current
+        cmd: /home/wizard/.config/waybar/time-tracker.py rename
+      - key: "d"
+        desc: Delete current
+        cmd: /home/wizard/.config/waybar/time-tracker.py delete
 
   - key: "o"
     desc: Obsidian

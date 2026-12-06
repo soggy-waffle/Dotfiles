@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-choice=$(printf 'Copy Screenshot\nSave Screenshot\n' | bemenu -p 'Screenshot')
+choice=$(printf 'Copy Screenshot\nSave Screenshot\n' | rofi -dmenu -p 'Screenshot')
 [ -n "$choice" ] || exit 0
 
 selection=$(slurp)

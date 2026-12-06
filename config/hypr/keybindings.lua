@@ -30,7 +30,7 @@ hl.bind(M .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Apps
 hl.bind(M .. " + Return",    hl.dsp.exec_cmd("kitty"))
-hl.bind(M .. " + D",         hl.dsp.exec_cmd("bemenu-run -b --binding vim"))
+hl.bind(M .. " + D",         hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(M .. " + Y",         hl.dsp.exec_cmd("/home/wizard/.config/hypr/scripts/screenshot.sh"))
 hl.bind(M .. " + P",         hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
 -- Blank or wake the laptop panel without disabling its workspace.

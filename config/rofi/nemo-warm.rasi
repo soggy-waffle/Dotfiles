@@ -1,0 +1,90 @@
+/* Terminal look: one plain box like the tmux popups, see-through like kitty.
+   Colors come from the kitty "Nemo Warm" theme; font matches the waybar clocks. */
+
+* {
+  bg:         #101010d0;   /* kitty background, more see-through (~0.82) */
+  fg:         #d4c7a1;     /* waybar clock / kitty color7 */
+  fg-bright:  #ebdbb2;     /* kitty color15 */
+  dim:        #a89984;     /* waybar other clocks */
+  frame:      #665c54;     /* kitty color8 */
+  select-bg:  #a89984;     /* kitty selection_background (your PmenuSel) */
+  select-fg:  #1d2021;     /* kitty selection_foreground */
+  gold:       #d8a657;     /* kitty color3 */
+  font:       "JetBrainsMono Nerd Font Mono Bold 15";
+
+  background-color: transparent;
+  text-color:       @fg;
+}
+
+window {
+  width:            800px;
+  location:         center;
+  anchor:           center;
+  background-color: @bg;
+  border:           1px;
+  border-color:     @frame;
+  border-radius:    0px;
+  padding:          16px;
+}
+
+mainbox {
+  children: [ listview, inputbar ];
+  spacing:  8px;
+}
+
+listview {
+  lines:        14;
+  dynamic:      false;   /* keep 14 rows even when the filter matches fewer */
+  fixed-height: true;
+  scrollbar:    false;
+  spacing:      0px;
+}
+
+element {
+  padding:       3px 10px;
+  border-radius: 0px;
+}
+
+element normal.normal, element alternate.normal { text-color: @fg; }
+element normal.urgent, element alternate.urgent { text-color: @gold; }
+element normal.active, element alternate.active { text-color: @gold; }
+
+element selected.normal, element selected.urgent, element selected.active {
+  background-color: @select-bg;
+  text-color:       @select-fg;
+}
+
+element-icon { size: 0px; }
+element-text { text-color: inherit; }
+
+/* "(13/267) >> █" under a thin line */
+inputbar {
+  children:     [ prompt, textbox-lparen, num-filtered-rows, textbox-slash, num-rows, textbox-rparen, textbox-arrow, entry ];
+  spacing:      0px;
+  padding:      8px 8px 0 8px;
+  border:       1px 0 0 0;
+  border-color: @frame;
+}
+
+prompt            {                  expand: false; text-color: @fg; margin: 0 8px 0 0; }
+textbox-lparen    { content: "(";    expand: false; text-color: @dim; }
+num-filtered-rows {                  expand: false; text-color: @fg-bright; }
+textbox-slash     { content: "/";    expand: false; text-color: @dim; }
+num-rows          {                  expand: false; text-color: @dim; }
+textbox-rparen    { content: ")";    expand: false; text-color: @dim; }
+textbox-arrow     { content: " >> "; expand: false; text-color: @dim; }
+
+entry {
+  text-color:   @fg-bright;
+  placeholder:  "";
+  cursor-width: 11px;          /* block cursor, like kitty */
+  cursor-color: @fg-bright;
+}
+
+message {
+  padding:      4px 8px;
+  border:       0 0 1px 0;
+  border-color: @frame;
+}
+
+textbox { text-color: @dim; }

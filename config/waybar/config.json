@@ -64,9 +64,10 @@
   "custom/time-tracker": {
     "exec": "/home/wizard/.config/waybar/time-tracker.py",
     "interval": 1,
-    "tooltip": false,
-    "on-click": "/home/wizard/.config/waybar/time-tracker.py toggle",
-    "on-click-right": "/home/wizard/.config/waybar/time-tracker.py reset"
+    "return-type": "json",
+    "format": "{}",
+    "signal": 8,
+    "tooltip": false
   },
 
   "temperature": {

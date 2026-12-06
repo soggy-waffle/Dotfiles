@@ -227,7 +227,14 @@ vim.lsp.config("svelte", {
     capabilities = blink_capabilities,
 })
 
-vim.lsp.enable({ "gopls", "marksman", "ts_ls", "svelte", "vtsls", "rust_analyzer"})
+vim.lsp.config("ty", {
+    cmd = { "ty", "server" },
+    filetypes = { "python" },
+    root_markers = { "ty.toml", "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
+    capabilities = blink_capabilities,
+})
+
+vim.lsp.enable({ "gopls", "marksman", "ts_ls", "svelte", "vtsls", "rust_analyzer", "ty" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
     desc = "Set LSP keymaps and disable LSP for large buffers",
