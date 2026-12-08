@@ -23,6 +23,7 @@ from pathlib import Path
 STATE = Path.home() / ".config" / "waybar" / "time-tracker.json"
 BOOT_ID_FILE = Path("/proc/sys/kernel/random/boot_id")
 MAX_NAME_LEN = 20
+CHECKPOINT_SECS = 60
 
 
 def current_boot_id():
@@ -213,6 +214,11 @@ def show():
 
     entry = timers[active]
     running = entry["started"] is not None
+    if running and now - entry["started"] >= CHECKPOINT_SECS:
+        # Checkpoint: bank counted time so a shutdown only loses seconds.
+        entry["elapsed"] = total(entry, now)
+        entry["started"] = now
+        save(state)
     print(json.dumps({"text": f"{active}: {fmt(total(entry, now))}",
                       "class": "running" if running else "paused"}))
 
@@ -367,8 +373,13 @@ def main():
             do_reset(state, name)
     elif action == "delete":
         state = load()
-        name = clean_name(sys.argv[2]) if len(sys.argv) > 2 else state["active"]
-        do_delete(state, name)
+        if len(sys.argv) > 2:
+            do_delete(state, clean_name(sys.argv[2]))
+        elif state["active"]:
+            # From key: ask first, never delete on one press.
+            confirm = rofi_pick(["Cancel", f"Delete '{state['active']}'"], "Confirm")
+            if confirm and confirm != "Cancel":
+                do_delete(load(), state["active"])
     elif action == "rename":
         state = load()
         if len(sys.argv) > 3:
