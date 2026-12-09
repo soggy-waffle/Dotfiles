@@ -94,7 +94,7 @@ function M.toggle()
 end
 
 function M.setup()
-    -- Start hidden: thin separator lines only. Alt+Shift+P or <leader>ts shows the bar.
+    -- Start hidden: thin separator lines only. Alt+Shift+P shows the bar.
     M.visible = false
     vim.o.laststatus = 0
     vim.o.statusline = "%{repeat('─',winwidth('.'))}"

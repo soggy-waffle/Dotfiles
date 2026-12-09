@@ -159,7 +159,7 @@ require("lazy").setup({
     {
         dir = "~/.config/nvim/tmux-nvim",
         name = "tmux-nvim",
-        opts = { prefix = "<leader>t" }
+        opts = { keymaps = false }
     },
 },
 

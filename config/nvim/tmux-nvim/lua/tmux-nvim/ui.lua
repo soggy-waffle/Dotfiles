@@ -214,7 +214,7 @@ end
 
 function M.undecorate(id)
   local marks = decorations[id]
-  if marks and vim.api.nvim_buf_is_valid(marks.bufnr) then
+  if marks and type(marks.bufnr) == "number" and vim.api.nvim_buf_is_valid(marks.bufnr) then
     for _, bar in ipairs(marks.bars) do
       vim.api.nvim_buf_del_extmark(marks.bufnr, comments.ns, bar)
     end
@@ -292,9 +292,18 @@ function M.comment_list(handlers)
 
   local function preview()
     local c = current()
-    if not c or not vim.api.nvim_win_is_valid(code_win) or not vim.api.nvim_buf_is_valid(c.bufnr) then return end
-    if not pcall(vim.api.nvim_win_set_buf, code_win, c.bufnr) then return end
-    local line = math.min(c.start_line, math.max(1, vim.api.nvim_buf_line_count(c.bufnr)))
+    if not c or not vim.api.nvim_win_is_valid(code_win) then return end
+    local b = c.bufnr
+    if type(b) ~= "number" or not vim.api.nvim_buf_is_valid(b) then
+      if not c.file or c.file == "" or vim.fn.filereadable(c.file) == 0 then return end
+      b = vim.fn.bufadd(c.file)
+      pcall(vim.fn.bufload, b)
+      if type(b) ~= "number" or not vim.api.nvim_buf_is_valid(b) then return end
+    end
+    if not pcall(vim.api.nvim_win_set_buf, code_win, b) then return end
+    local ok_count, count = pcall(vim.api.nvim_buf_line_count, b)
+    if not ok_count then return end
+    local line = math.min(c.start_line, math.max(1, count))
     vim.api.nvim_win_set_cursor(code_win, { line, 0 })
     vim.api.nvim_win_call(code_win, function() vim.cmd("normal! zz") end)
   end
