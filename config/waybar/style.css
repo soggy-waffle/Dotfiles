@@ -50,6 +50,7 @@ window#waybar {
 #custom-sep-1,
 #custom-sep-2,
 #custom-sep-3,
+#custom-sep-4,
 #custom-uptime,
 #custom-ny-countdown,
 #custom-time-tracker,
@@ -81,7 +82,8 @@ window#waybar {
 
 #custom-sep-1,
 #custom-sep-2,
-#custom-sep-3 {
+#custom-sep-3,
+#custom-sep-4 {
   color: #665c54;
   font-size: 8px;
 }

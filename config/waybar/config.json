@@ -5,8 +5,8 @@
   "height": 30,
   "spacing": 7,
   "margin": "0 0px 0px 0px",
-  "modules-left": ["clock", "custom/sep-1", "clock#denver", "custom/sep-2", "clock#sydney", "custom/sep-3", "custom/uptime"],
-  "modules-center": ["custom/ny-countdown", "custom/time-tracker"],
+  "modules-left": ["custom/time-tracker"],
+  "modules-center": ["custom/uptime", "custom/sep-3", "clock", "custom/sep-1", "clock#denver", "custom/sep-2", "clock#sydney", "custom/sep-4", "custom/ny-countdown"],
   "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "custom/headphones-battery", "network", "battery"],
 
   "clock": {
@@ -47,6 +47,11 @@
     "tooltip": false
   },
 
+  "custom/sep-4": {
+    "format": "-",
+    "tooltip": false
+  },
+
   "custom/uptime": {
     "exec": "awk '{d=int($1/86400);h=int(($1%86400)/3600);m=int(($1%3600)/60); printf \"%d:%02d\", h+(d*24), m}' /proc/uptime",
     "interval": 60,
@@ -62,12 +67,11 @@
   },
 
   "custom/time-tracker": {
-    "exec": "/home/wizard/.config/waybar/time-tracker.py",
-    "interval": 1,
+    "exec": "exec /home/wizard/.local/bin/gnosis bar",
+    "restart-interval": 5,
     "return-type": "json",
     "format": "{}",
-    "signal": 8,
-    "tooltip": false
+    "tooltip": true
   },
 
   "temperature": {

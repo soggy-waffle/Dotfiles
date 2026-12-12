@@ -1,18 +1,16 @@
 {
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
+  "subagents": {
+    "disableBuiltins": true
+  },
   "defaultThinkingLevel": "high",
   "hideThinkingBlock": true,
   "enabledModels": [
-    "opencode-go/deepseek-v4-pro",
-    "opencode-go/mimo-v2.5",
-    "opencode-go/glm-5.3-flash",
     "opencode-go/muse-spark-1.3-contributor",
-    "openai-codex/gpt-6-astra",
     "opencode-go/deepseek-v4.1-flash",
-    "openai-codex/gpt-6-luna",
-    "openai-codex/gpt-6.1-sol"
+    "opencode-go/glm-5.3-flash"
   ],
   "packages": [
     "npm:pi-hashline-edit",
@@ -21,7 +19,14 @@
     "npm:@tmustier/pi-usage-extension",
     "npm:pi-tinyfish",
     "npm:pi-copy-output",
-    "npm:split-editor"
+    "npm:split-editor",
+    {
+      "source": "npm:pi-subagents",
+      "prompts": [],
+      "skills": [
+        "!council-mode"
+      ]
+    }
   ],
   "compaction": {
     "enabled": true
@@ -33,7 +38,6 @@
   "markdown": {
     "mermaid": "streaming"
   },
-  "showCacheMissNotices": true,
   "enableInstallTelemetry": false,
   "defaultProjectTrust": "always",
   "tuiMode": "regular",
@@ -62,5 +66,16 @@
   "modelThinkingLevels": {
     "openai-codex/gpt-6.1-sol": "medium"
   },
-  "theme": "system/system"
+  "theme": "system/system",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-codex-image-gen\",\"scope\":\"user\"}": "0.1.12",
+    "{\"source\":\"npm:@tmustier/pi-usage-extension\",\"scope\":\"user\"}": "0.9.4",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.89.1"
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  }
 }

@@ -14,6 +14,7 @@ waybar (SIGRTMIN+8) so the bar updates at once.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -200,6 +201,77 @@ def do_rename(state, old, new):
     return None
 
 
+def parse_duration(text):
+    """Parse '1h20m', '90m', '45s', '01:20:00', '10:00' to seconds. Plain number = minutes."""
+    s = text.strip().lower()
+    if not s:
+        return None
+    if ":" in s:
+        try:
+            parts = [float(p) for p in s.split(":")]
+        except ValueError:
+            return None
+        if len(parts) == 2:
+            minutes, seconds = parts
+            return int(minutes * 60 + seconds)
+        if len(parts) == 3:
+            hours, minutes, seconds = parts
+            return int(hours * 3600 + minutes * 60 + seconds)
+        return None
+    seconds = 0
+    found = False
+    for value, unit in re.findall(r"(\d+(?:\.\d+)?)\s*([hms])?", s):
+        found = True
+        value = float(value)
+        if unit == "h":
+            seconds += value * 3600
+        elif unit == "s":
+            seconds += value
+        else:  # "m" or no unit: minutes
+            seconds += value * 60
+    if not found:
+        return None
+    return int(seconds)
+
+
+def do_set_total(state, name, seconds):
+    if name not in state["timers"]:
+        return False
+    seconds = max(0, int(seconds))
+    entry = state["timers"][name]
+    if entry["started"] is not None:
+        entry["elapsed"] = seconds
+        entry["started"] = time.time()
+    else:
+        entry["elapsed"] = seconds
+    save(state)
+    return True
+
+
+def do_adjust(state, name, delta):
+    if name not in state["timers"]:
+        return False
+    new_total = max(0, int(total(state["timers"][name]) + delta))
+    return do_set_total(state, name, new_total)
+
+
+def apply_adjust_text(state, name, text):
+    """Apply '+30m' / '-10m' delta or '01:20:00' set. Return True on success."""
+    text = (text or "").strip()
+    if not text or name not in state["timers"]:
+        return False
+    if text[0] in ("+", "-"):
+        sign = 1 if text[0] == "+" else -1
+        amount = parse_duration(text[1:])
+        if amount is None:
+            return False
+        return do_adjust(state, name, sign * amount)
+    amount = parse_duration(text)
+    if amount is None:
+        return False
+    return do_set_total(state, name, amount)
+
+
 # --- waybar output ---------------------------------------------------------
 
 def show():
@@ -263,6 +335,102 @@ def rofi_input(prompt):
     return proc.stdout.strip() or None
 
 
+# --- vim-style time editor -------------------------------------------------
+MAX_TOTAL = 99 * 3600 + 59 * 60 + 59
+
+
+def split_hms(seconds):
+    seconds = max(0, min(MAX_TOTAL, int(seconds)))
+    return seconds // 3600, seconds // 60 % 60, seconds % 60
+
+
+def adjust_tui(name):
+    """Vim-style HH:MM:SS editor. Tab/h/l: field. k/j: +-1. u/d: +-10. Enter: save. q: quit."""
+    import curses
+
+    state = load()
+    if name not in state["timers"]:
+        print(f"unknown timer: {name}", file=sys.stderr)
+        return False
+    running = state["timers"][name]["started"] is not None
+    current = int(total(state["timers"][name]))
+    units = (3600, 60, 1)
+    labels = ("HH", "MM", "SS")
+    field = 1
+    saved = False
+
+    def run(stdscr):
+        nonlocal current, field, saved
+        try:
+            curses.curs_set(0)
+        except curses.error:
+            pass
+        stdscr.keypad(True)
+        stdscr.timeout(500)
+        while True:
+            hours, minutes, seconds = split_hms(current)
+            parts = (f"{hours:02d}", f"{minutes:02d}", f"{seconds:02d}")
+            mark = "RUNNING" if running else "paused"
+            stdscr.clear()
+            stdscr.addstr(0, 0, f"Adjust '{name}'  {mark}   Enter: save   q: quit")
+            col = 0
+            for i, part in enumerate(parts):
+                attr = curses.A_REVERSE if i == field else curses.A_NORMAL
+                stdscr.addstr(2, col, part, attr)
+                col += 2
+                if i < 2:
+                    stdscr.addstr(2, col, ":")
+                    col += 1
+            stdscr.addstr(4, 0, f"[{labels[field]}]  Tab/h/l: field   k/j: +-1   u/d: +-10")
+            key = stdscr.getch()
+            if key in (9, ord("l"), curses.KEY_RIGHT):  # Tab
+                field = (field + 1) % 3
+            elif key in (353, ord("h"), curses.KEY_LEFT):  # Shift-Tab
+                field = (field - 1) % 3
+            elif key in (ord("k"), curses.KEY_UP, ord("+"), ord("=")):
+                current = min(MAX_TOTAL, current + units[field])
+            elif key in (ord("j"), curses.KEY_DOWN, ord("-")):
+                current = max(0, current - units[field])
+            elif key in (ord("u"), ord("K"), curses.KEY_PPAGE):
+                current = min(MAX_TOTAL, current + 10 * units[field])
+            elif key in (ord("d"), ord("J"), curses.KEY_NPAGE):
+                current = max(0, current - 10 * units[field])
+            elif key in (10, 13):  # Enter
+                saved = True
+                return
+            elif key in (ord("q"), 27):  # q / Esc
+                return
+
+    try:
+        curses.wrapper(run)
+    except curses.error as exc:
+        print(f"terminal error: {exc}", file=sys.stderr)
+        return False
+    if saved:
+        do_set_total(load(), name, current)
+    return saved
+
+
+def open_adjust_tui(name):
+    """Open the vim-style editor here if a TTY, else in a kitty window."""
+    if sys.stdin.isatty() and sys.stdout.isatty():
+        return adjust_tui(name)
+    try:
+        subprocess.Popen(["kitty", "--title", f"Adjust {name}",
+                          "-e", sys.argv[0], "adjust-tui", name],
+                         start_new_session=True)
+        return True
+    except (FileNotFoundError, OSError):
+        # No kitty: fall back to the text prompt.
+        state = load()
+        if name in state["timers"]:
+            current = fmt(total(state["timers"][name]))
+            text = rofi_input(f"Adjust '{name}' ({current}): +30m, -10m, 01:20:00:")
+            if text:
+                return apply_adjust_text(load(), name, text)
+        return False
+
+
 def menu():
     state = load()
     now = time.time()
@@ -305,6 +473,7 @@ def menu():
     actions = [
         ("Stop" if running else "Start"),
         "Make active",
+        "Adjust time",
         "Reset to zero",
         "Rename",
         "Delete",
@@ -317,6 +486,8 @@ def menu():
         do_toggle(state, name)
     elif action == "Make active":
         do_switch(state, name)
+    elif action == "Adjust time":
+        open_adjust_tui(name)
     elif action == "Reset to zero":
         do_reset(state, name)
     elif action == "Rename":
@@ -389,6 +560,27 @@ def main():
             new = rofi_input(f"Rename '{state['active']}' to:")
             if new:
                 do_rename(load(), state["active"], clean_name(new))
+    elif action == "adjust":
+        state = load()
+        args = sys.argv[2:]
+        if len(args) >= 2:
+            apply_adjust_text(state, clean_name(args[0]), " ".join(args[1:]))
+        elif len(args) == 1:
+            probe = args[0].strip()
+            if probe in state["timers"]:
+                open_adjust_tui(probe)
+            elif state["active"] in state["timers"]:
+                apply_adjust_text(state, state["active"], probe)
+        elif state["active"] in state["timers"]:
+            open_adjust_tui(state["active"])
+    elif action == "adjust-tui":
+        state = load()
+        name = clean_name(sys.argv[2]) if len(sys.argv) > 2 else state["active"]
+        if name in state["timers"]:
+            adjust_tui(name)
+        else:
+            print(f"unknown timer: {name}", file=sys.stderr)
+            sys.exit(1)
     elif action == "list":
         state = load()
         now = time.time()

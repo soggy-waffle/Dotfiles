@@ -43,13 +43,23 @@ hl.window_rule({
 })
 
 
+-- The gnosis menus (foot + fzf): floating and centered
+hl.window_rule({
+    name  = "gnosis-popup-float",
+    match = { class = "^gnosis-popup$" },
+    float = true,
+    size  = { 1100, 620 },
+    center = true,
+})
+
+
 -- Obsidian opacity. Default is opaque.
 -- Uncomment the block below for glass. Keep solid-window OFF when glass is ON.
-hl.window_rule({
-    name = "obsidian-glass",
-    match = { class = "md.obsidian.Obsidian" },
-    opacity = "0.95 0.95",
-})
+-- hl.window_rule({
+--     name = "obsidian-glass",
+--     match = { class = "md.obsidian.Obsidian" },
+--     opacity = "0.95 0.95",
+-- })
 
 -- Smart gaps: no border and no rounding when one tiled window.
 hl.window_rule({

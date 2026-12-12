@@ -19,28 +19,28 @@ menu:
     desc: Google Calendar
     cmd: zen-browser https://calendar.google.com
 
-  - key: "t"
-    desc: Timer
-    submenu:
-      - key: "s"
-        desc: Start / stop
-        cmd: /home/wizard/.config/waybar/time-tracker.py toggle
-      - key: "a"
-        desc: Add
-        cmd: /home/wizard/.config/waybar/time-tracker.py add
-      - key: "r"
-        desc: Rename current
-        cmd: /home/wizard/.config/waybar/time-tracker.py rename
-      - key: "d"
-        desc: Delete current
-        cmd: /home/wizard/.config/waybar/time-tracker.py delete
-      - key: "m"
-        desc: Menu / switch
-        cmd: /home/wizard/.config/waybar/time-tracker.py menu
-
   - key: "o"
     desc: Obsidian
     cmd: obsidian
+
+  - key: "t"
+    desc: Tasks and time
+    submenu:
+      - key: "a"
+        desc: Add tasks
+        cmd: foot --app-id=gnosis-popup --window-size-pixels=1100x620 /home/wizard/.local/bin/gnosis --popup add
+      - key: "s"
+        desc: Start / stop
+        cmd: foot --app-id=gnosis-popup --window-size-pixels=1100x620 /home/wizard/.local/bin/gnosis --popup start
+      - key: "x"
+        desc: Stop now
+        cmd: /home/wizard/.local/bin/gnosis stop
+      - key: "d"
+        desc: Done
+        cmd: foot --app-id=gnosis-popup --window-size-pixels=1100x620 /home/wizard/.local/bin/gnosis --popup done
+      - key: "t"
+        desc: Total time
+        cmd: foot --app-id=gnosis-popup --window-size-pixels=1100x620 /home/wizard/.local/bin/gnosis --popup time
 
   - key: "g"
     desc: GitHub
