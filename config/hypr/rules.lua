@@ -43,6 +43,20 @@ hl.window_rule({
 })
 
 
+-- Show Me The Key overlay: float small, bottom center, no focus, show on all workspaces.
+hl.window_rule({
+    name  = "showmethekey-float",
+    match = { class = "^one\\.alynx\\.showmethekey$" },
+    float = true,
+    size  = { 560, 54 },
+    move  = "monitor_w/2-280 monitor_h-104",
+    pin   = true,
+    no_focus = true,
+    no_initial_focus = true,
+    border_size = 0,
+    no_shadow = true,
+})
+
 -- The gnosis menus (foot + fzf): floating and centered
 hl.window_rule({
     name  = "gnosis-popup-float",

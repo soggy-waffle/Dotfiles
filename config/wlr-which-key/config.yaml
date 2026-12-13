@@ -234,3 +234,16 @@ menu:
   - key: "q"
     desc: Stop Recording
     cmd: killall gpu-screen-recorder
+
+  - key: "k"
+    desc: Keys overlay
+    submenu:
+      - key: "s"
+        desc: Start overlay
+        cmd: showmethekey-gtk -A -C -k
+      - key: "q"
+        desc: Kill overlay
+        cmd: pkill -f "showmethekey-gt[k]"
+      - key: "p"
+        desc: Pause / unpause overlay
+        cmd: /home/wizard/.config/hypr/scripts/toggle-pause.sh
