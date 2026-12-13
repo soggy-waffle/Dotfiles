@@ -71,7 +71,8 @@
     "restart-interval": 5,
     "return-type": "json",
     "format": "{}",
-    "tooltip": true
+    "tooltip": true,
+    "on-click": "/home/wizard/.local/bin/gnosis look"
   },
 
   "temperature": {

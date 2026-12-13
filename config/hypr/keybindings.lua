@@ -49,6 +49,20 @@ hl.bind(M .. " + equal", hl.dsp.window.resize({ x = 50, y = 0, relative = true }
 hl.bind(M .. " + SHIFT + minus", hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true })
 hl.bind(M .. " + SHIFT + equal", hl.dsp.window.resize({ x = 0, y = 50, relative = true }), { repeating = true })
 
+-- Resize mode: SUPER + R enters mode, HJKL resize, Escape exits
+hl.bind(M .. " + R", hl.dsp.submap("resize"))
+
+hl.define_submap("resize", function()
+    hl.bind("H", hl.dsp.window.resize({ x = -50, y = 0, relative = true }), { repeating = true })
+    hl.bind("L", hl.dsp.window.resize({ x = 50, y = 0, relative = true }), { repeating = true })
+    hl.bind("K", hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true })
+    hl.bind("J", hl.dsp.window.resize({ x = 0, y = 50, relative = true }), { repeating = true })
+
+    hl.bind("Escape", hl.dsp.submap("reset"))
+    hl.bind("Return", hl.dsp.submap("reset"))
+    hl.bind("q", hl.dsp.submap("reset"))
+end)
+
 -- WM
 hl.bind(M .. " + SHIFT + Q",      hl.dsp.window.close())
 hl.bind(M .. " + SHIFT + Return", hl.dsp.exit())
