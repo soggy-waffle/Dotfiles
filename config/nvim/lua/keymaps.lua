@@ -77,6 +77,12 @@ vim.keymap.set("v", "gy", '"+y', silent)
 vim.keymap.set("n", "gp", '"+p', silent)
 vim.keymap.set("v", "gp", '"_d"+P', silent)
 
+-- Paste image from clipboard to ./screenshots. Press R once after
+-- paste to rename the file in a popup.
+vim.keymap.set("n", "<leader>gp", function()
+    require("paste_image").paste()
+end, { desc = "Paste image from clipboard" })
+
 
 
 
