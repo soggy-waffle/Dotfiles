@@ -95,6 +95,12 @@ end, { desc = "tmux-nvim: comment selection" })
 vim.keymap.set("i", "<C-c>", "<Esc>")
 vim.keymap.set("i", "<C-l>", "-", { desc = "Insert -" })
 vim.keymap.set("n", "<C-c>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlighting", silent = true })
+-- Neovim's default <C-L> clears multicursors, but <C-l> is mapped to
+-- window navigation above. Use q<Esc> to clear all multicursors instead.
+local multicursor_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+vim.keymap.set("n", "q<Esc>", function()
+    vim.api.nvim_buf_clear_namespace(0, multicursor_ns, 0, -1)
+end, { desc = "Clear all multicursors" })
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 vim.keymap.set("v", "<", "<gv", { desc = "Unindent and keep selection" })
