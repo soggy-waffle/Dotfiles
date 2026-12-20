@@ -34,8 +34,7 @@ hl.bind(M .. " + D",         hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(M .. " + Y",         hl.dsp.exec_cmd("/home/wizard/.config/hypr/scripts/screenshot.sh"))
 -- Show keys overlay toggle
 hl.bind(M .. " + O", hl.dsp.exec_cmd("/home/wizard/.config/hypr/scripts/toggle-keys.sh"))
-hl.bind(M .. " + P",         hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
--- Blank or wake the laptop panel without disabling its workspace.
+hl.bind(M .. " + P",         hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))-- Blank or wake the laptop panel without disabling its workspace.
 hl.bind(M .. " + SHIFT + P", function()
   hl.timer(function()
     hl.dispatch(hl.dsp.dpms({ action = "toggle", monitor = "eDP-1" }))

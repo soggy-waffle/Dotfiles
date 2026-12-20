@@ -8,6 +8,7 @@ border_width: 1
 corner_r: 10
 padding: 15
 anchor: center
+# Stop compositor binds such as ALT+W from opening a second menu. This build ignores extra seats.
 inhibit_compositor_keyboard_shortcuts: true
 
 menu:
@@ -160,6 +161,19 @@ menu:
   - key: "m"
     desc: Markdown Viewer Web
     cmd: zen-browser https://markdn.vercel.app/
+
+  - key: "v"
+    desc: Reel screenshots
+    submenu:
+      - key: "s"
+        desc: Start (pick speed)
+        cmd: /home/wizard/Projects/personal/reel/capture/shotlog ask
+      - key: "q"
+        desc: Stop
+        cmd: /home/wizard/Projects/personal/reel/capture/shotlog stop
+      - key: "p"
+        desc: Private on / off
+        cmd: /home/wizard/Projects/personal/reel/capture/shotlog private
 
   - key: "r"
     desc: Recording

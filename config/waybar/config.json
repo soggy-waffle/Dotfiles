@@ -5,7 +5,7 @@
   "height": 30,
   "spacing": 7,
   "margin": "0 0px 0px 0px",
-  "modules-left": ["custom/time-tracker"],
+  "modules-left": ["custom/time-tracker", "custom/shotlog"],
   "modules-center": ["custom/uptime", "custom/sep-3", "clock", "custom/sep-1", "clock#denver", "custom/sep-2", "clock#sydney", "custom/sep-4", "custom/ny-countdown"],
   "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "custom/headphones-battery", "network", "battery"],
 
@@ -73,6 +73,14 @@
     "format": "{}",
     "tooltip": true,
     "on-click": "/home/wizard/.local/bin/gnosis look"
+  },
+
+  "custom/shotlog": {
+    "exec": "/home/wizard/Projects/personal/reel/capture/shotlog bar",
+    "return-type": "json",
+    "interval": 10,
+    "signal": 9,
+    "on-click": "/home/wizard/Projects/personal/reel/capture/shotlog private"
   },
 
   "temperature": {
