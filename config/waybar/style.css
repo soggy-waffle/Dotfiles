@@ -120,20 +120,6 @@ window#waybar {
   color: #a9b665;
 }
 
-#custom-shotlog {
-  padding: 0 8px;
-  margin: 4px 0;
-  font-weight: 700;
-}
-
-#custom-shotlog.rec {
-  color: #cc6b64;
-}
-
-#custom-shotlog.private {
-  color: #d8a657;
-}
-
 tooltip {
   background: rgba(28, 27, 24, 0.96);
   border: 1px solid rgba(168, 153, 132, 0.14);

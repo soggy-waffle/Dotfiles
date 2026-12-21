@@ -162,19 +162,6 @@ menu:
     desc: Markdown Viewer Web
     cmd: zen-browser https://markdn.vercel.app/
 
-  - key: "v"
-    desc: Reel screenshots
-    submenu:
-      - key: "s"
-        desc: Start (pick speed)
-        cmd: /home/wizard/Projects/personal/reel/capture/shotlog ask
-      - key: "q"
-        desc: Stop
-        cmd: /home/wizard/Projects/personal/reel/capture/shotlog stop
-      - key: "p"
-        desc: Private on / off
-        cmd: /home/wizard/Projects/personal/reel/capture/shotlog private
-
   - key: "r"
     desc: Recording
     submenu:
