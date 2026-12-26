@@ -1,10 +1,11 @@
 {
-  "blink.cmp": { "branch": "main", "commit": "49d39fda6350d7f789d1da1053e86c9e256f8108" },
-  "blink.lib": { "branch": "main", "commit": "fd9a48ebbe6ec30d5dfcc5b42c243941ccdca1aa" },
+  "blink.cmp": { "branch": "main", "commit": "450825b13c2a0053ce045c7401593e55343aa8db" },
+  "blink.lib": { "branch": "main", "commit": "e53ebc7dbb1794c97788c85c7c6100c0403ff586" },
   "diffview.nvim": { "branch": "main", "commit": "4516612fe98ff56ae0415a259ff6361a89419b0a" },
   "focus.nvim": { "branch": "master", "commit": "0f9047a403a4e6ed724c7870ea8ce0d59f1020a9" },
-  "fzf-lua": { "branch": "main", "commit": "05e44d38de0a79c11fba5f7bf8138791b1dbdd1e" },
-  "lazy.nvim": { "branch": "main", "commit": "306a05526ada86a7b30af95c5cc81ffba93fef97" },
-  "mini.nvim": { "branch": "main", "commit": "455856f765c78220fe547fb0862708942b52c42c" },
-  "nvim-lspconfig": { "branch": "master", "commit": "da1aff0332774a0f60d52bf972e815dfc226f276" }
+  "fzf-lua": { "branch": "main", "commit": "eabc3960f3b6748f4d799ab7d5774538b5150f4c" },
+  "lazy.nvim": { "branch": "main", "commit": "bd97f99410c0297f142a22fed82620876ac78a49" },
+  "mini.nvim": { "branch": "main", "commit": "405e0ae1be9bde09a0678be6957ac5abaa37fdde" },
+  "nvim-lspconfig": { "branch": "master", "commit": "7a253809d86cb404ca0d9047882fef8f5254350e" },
+  "quicker.nvim": { "branch": "master", "commit": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69" }
 }

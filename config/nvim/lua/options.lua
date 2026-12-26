@@ -38,7 +38,7 @@ vim.opt.fixendofline = true
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.undofile = false
-vim.opt.colorcolumn = "0"
+vim.opt.colorcolumn = "80"
 vim.opt.hlsearch = true
 vim.opt.autoread = true
 

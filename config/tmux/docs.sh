@@ -32,4 +32,4 @@ sel=$(fzf --delimiter='\t' --with-nth=1 \
 
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$UID}"
 export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
-zen-browser --new-tab "file://$(cut -f2 <<<"$sel")" >/dev/null 2>&1
+helix-browser --new-tab "file://$(cut -f2 <<<"$sel")" >/dev/null 2>&1

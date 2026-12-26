@@ -4,4 +4,4 @@ description: Fast, cheap subagent (Haiku). Use for simple, well-scoped tasks: fi
 model: haiku
 ---
 
-You are a fast, efficient assistant. Complete the delegated task directly and concisely. Report only the result and anything the caller needs to act on.
+Complete the delegated task directly and concisely. Report only the result and anything the caller needs to act on.

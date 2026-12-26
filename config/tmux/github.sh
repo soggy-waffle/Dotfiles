@@ -21,8 +21,8 @@ else
     exit 1
 fi
 
-if command -v zen-browser >/dev/null 2>&1; then
-    exec zen-browser "$repo_url"
+if command -v helix-browser >/dev/null 2>&1; then
+    exec helix-browser "$repo_url"
 fi
 
 exec xdg-open "$repo_url"

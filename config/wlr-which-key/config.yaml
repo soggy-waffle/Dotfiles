@@ -13,12 +13,12 @@ inhibit_compositor_keyboard_shortcuts: true
 
 menu:
   - key: "f"
-    desc: zen-browser
-    cmd: zen-browser
+    desc: helium
+    cmd: helium-browser
 
   - key: "c"
     desc: Google Calendar
-    cmd: zen-browser https://calendar.google.com
+    cmd: helium-browser https://calendar.google.com
 
   - key: "o"
     desc: Obsidian
@@ -48,41 +48,44 @@ menu:
     submenu:
       - key: "p"
         desc: Profile (soggy-waffle)
-        cmd: zen-browser https://github.com/soggy-waffle/
+        cmd: helium-browser https://github.com/soggy-waffle/
       - key: "d"
         desc: Dotfiles
-        cmd: zen-browser https://github.com/soggy-waffle/Dotfiles
+        cmd: helium-browser https://github.com/soggy-waffle/Dotfiles
       - key: "s"
         desc: School
-        cmd: zen-browser https://github.com/soggy-waffle/School
+        cmd: helium-browser https://github.com/soggy-waffle/School
 
   - key: "l"
     desc: AI
     submenu:
       - key: "1"
         desc: claude
-        cmd: zen-browser https://claude.ai
+        cmd: helium-browser https://claude.ai
       - key: "2"
         desc: ChatGPT
-        cmd: zen-browser https://chatgpt.com
+        cmd: helium-browser https://chatgpt.com
       - key: "3"
         desc: Notebooklm
-        cmd: zen-browser https://notebooklm.google.com/
+        cmd: helium-browser https://notebooklm.google.com/
 
   - key: "u"
     desc: Usage Limits Codex
     submenu:
       - key: "c"
         desc: Claude Usage Limit
-        cmd: zen-browser https://claude.ai/new#settings/usage
+        cmd: helium-browser https://claude.ai/new#settings/usage
       - key: "l"
         desc: Chatgpt Codex Usage Limits
-        cmd: zen-browser https://chatgpt.com/#settings/Usage
+        cmd: helium-browser https://chatgpt.com/#settings/Usage
+      - key: "t"
+        desc: ChatGPT Usage
+        cmd: helium-browser 'https://chatgpt.com/settings/usage?tab=overview'
       - key: "g"
         desc: Opencode Go Usage
-        cmd: zen-browser https://opencode.ai/console/wrk_01KHAZWE1K94HYM2BE8VVNCWR3/go
+        cmd: helium-browser https://opencode.ai/console/wrk_01KHAZWE1K94HYM2BE8VVNCWR3/go
       - key: "h"
-        cmd: zen-browser https://opencode.ai/go
+        cmd: helium-browser https://opencode.ai/go
         desc: Opencode Go
 
   - key: "n"
@@ -160,7 +163,7 @@ menu:
 
   - key: "m"
     desc: Markdown Viewer Web
-    cmd: zen-browser https://markdn.vercel.app/
+    cmd: helium-browser https://markdn.vercel.app/
 
   - key: "r"
     desc: Recording

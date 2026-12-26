@@ -104,6 +104,7 @@ require("lazy").setup({
         },
     },
     "sindrets/diffview.nvim",
+    { "stevearc/quicker.nvim", opts = {} },
     "neovim/nvim-lspconfig",
     "echasnovski/mini.nvim",
     {
